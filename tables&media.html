@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101010">
+    <title>Angeline's Music</title>
+    <link rel="stylesheet" href="tables&media.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" aria-label="Main navigation">
+            <a class="brand" href="#home"><span class="brand-mark">♫</span> soundwave</a>
+            <nav class="main-nav">
+                <a class="nav-link active" href="#home"><span>⌂</span> Home</a>
+                <a class="nav-link" href="#library"><span>▤</span> Your library</a>
+            </nav>
+            <div class="sidebar-note">
+                <span class="note-icon">♪</span>
+                <p>Your little corner for songs and videos.</p>
+            </div>
+            <p class="sidebar-credit">Made by Angeline · 2026</p>
+        </aside>
+
+        <main class="main-content" id="home">
+            <div class="topbar">
+                <div class="history-buttons" aria-hidden="true"><button type="button">‹</button><button type="button">›</button></div>
+                <span class="profile"><span class="profile-dot">A</span> Angeline</span>
+            </div>
+
+            <section class="welcome">
+                <div class="welcome-copy">
+                    <p class="eyebrow">YOUR PERSONAL MEDIA SPACE</p>
+                    <h1>Good music.<br><span>Good mood.</span></h1>
+                    <p class="welcome-text">Pick a favorite and press play. Your music and video collection is right here.</p>
+                    <a class="primary-button" href="#library">Explore library <span>↓</span></a>
+                </div>
+                <img src="Image/HAY.jpg" alt="Featured music artwork" class="welcome-art">
+                <div class="art-glow"></div>
+            </section>
+
+            <section class="library-section" id="library">
+                <div class="section-heading">
+                    <div><p class="eyebrow">MADE FOR YOU</p><h2>Your collection</h2></div>
+                    <span class="item-count">3 picks</span>
+                </div>
+                <div class="filters" role="group" aria-label="Filter media">
+                    <button class="filter-chip selected" data-filter="all" aria-pressed="true">All</button>
+                    <button class="filter-chip" data-filter="music" aria-pressed="false">Music</button>
+                    <button class="filter-chip" data-filter="video" aria-pressed="false">Videos</button>
+                </div>
+
+                <div class="media-grid">
+                    <article class="media-card" data-category="music">
+                        <div class="cover cover-one"><img src="Image/HAY.jpg" alt=""><button class="play-button" aria-label="Play Man I Need" onclick="playMedia('Media/Man I Need - Olivia Dean (Lyrics).mp3', 'audio', 'Man I Need', 'Olivia Dean')">▶</button></div>
+                        <p class="card-category">MUSIC · OLIVIA DEAN</p><h3>Man I Need</h3><p class="card-description">A little something to lift your day.</p>
+                    </article>
+                    <article class="media-card" data-category="video">
+                        <div class="cover cover-two"><span class="cover-symbol">✦</span><button class="play-button" aria-label="Play Stop The Wedding video" onclick="playMedia('Media/ashe-stop-the-wedding.mp4', 'video', 'Stop The Wedding', 'ASHE')">▶</button></div>
+                        <p class="card-category">VIDEO · ASHE</p><h3>Stop The Wedding</h3><p class="card-description">Watch the music video.</p>
+                    </article>
+                    <article class="media-card" data-category="music">
+                        <div class="cover cover-three"><span class="cover-symbol">♡</span><button class="play-button" aria-label="Play I Don't Care" onclick="playMedia('Media/I Dont Care.mp3', 'audio', 'I Don\'t Care', 'Audio')">▶</button></div>
+                        <p class="card-category">MUSIC · AUDIO</p><h3>I Don't Care</h3><p class="card-description">Keep the good songs close.</p>
+                    </article>
+                </div>
+
+                <section class="track-section" aria-labelledby="track-heading">
+                    <div class="section-heading track-heading">
+                        <div><p class="eyebrow">YOUR LIBRARY</p><h2 id="track-heading">All media</h2></div>
+                        <span class="item-count">3 items</span>
+                    </div>
+                    <div class="table-wrap">
+                        <table class="track-table">
+                            <thead>
+                                <tr><th scope="col">#</th><th scope="col">Title</th><th scope="col">Type</th><th scope="col">Artist</th><th scope="col">Listen</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr data-category="music">
+                                    <td class="row-number">01</td><td class="track-title">Man I Need</td><td><span class="type-pill">Music</span></td><td>Olivia Dean</td>
+                                    <td><button class="table-play" onclick="playMedia('Media/Man I Need - Olivia Dean (Lyrics).mp3', 'audio', 'Man I Need', 'Olivia Dean')">Play <span>▶</span></button></td>
+                                </tr>
+                                <tr data-category="video">
+                                    <td class="row-number">02</td><td class="track-title">Stop The Wedding</td><td><span class="type-pill video-pill">Video</span></td><td>ASHE</td>
+                                    <td><button class="table-play" onclick="playMedia('Media/ashe-stop-the-wedding.mp4', 'video', 'Stop The Wedding', 'ASHE')">Play <span>▶</span></button></td>
+                                </tr>
+                                <tr data-category="music">
+                                    <td class="row-number">03</td><td class="track-title">I Don't Care</td><td><span class="type-pill">Music</span></td><td>Audio</td>
+                                    <td><button class="table-play" onclick="playMedia('Media/I Dont Care.mp3', 'audio', 'I Don\'t Care', 'Audio')">Play <span>▶</span></button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </section>
+
+            <footer class="page-footer">A home for the songs and videos you love.</footer>
+        </main>
+    </div>
+
+    <div class="player-bar" aria-label="Media player">
+        <div class="now-playing"><span class="mini-cover">♫</span><div><strong id="nowPlaying">Nothing playing yet</strong><span id="artistName">Choose something from your library</span></div></div>
+        <div class="player-controls"><span class="playing-icon">♫</span><audio id="audioPlayer" controls></audio><video id="videoPlayer" controls></video></div>
+        <span class="player-label">ANGELINE'S MIX</span>
+    </div>
+
+    <script>
+        const filters = document.querySelectorAll('.filter-chip');
+        const cards = document.querySelectorAll('.media-card');
+
+        filters.forEach((button) => {
+            button.addEventListener('click', () => {
+                filters.forEach((filter) => {
+                    const selected = filter === button;
+                    filter.classList.toggle('selected', selected);
+                    filter.setAttribute('aria-pressed', selected);
+                });
+                cards.forEach((card) => {
+                    card.hidden = button.dataset.filter !== 'all' && card.dataset.category !== button.dataset.filter;
+                });
+                document.querySelectorAll('.track-table tbody tr').forEach((row) => {
+                    row.hidden = button.dataset.filter !== 'all' && row.dataset.category !== button.dataset.filter;
+                });
+            });
+        });
+
+        function playMedia(file, type, title, artist) {
+            const audio = document.getElementById('audioPlayer');
+            const video = document.getElementById('videoPlayer');
+            audio.pause();
+            video.pause();
+            audio.removeAttribute('src');
+            video.removeAttribute('src');
+            audio.hidden = type !== 'audio';
+            video.hidden = type !== 'video';
+            const player = type === 'audio' ? audio : video;
+            player.src = file;
+            document.getElementById('nowPlaying').textContent = title;
+            document.getElementById('artistName').textContent = artist;
+            player.play();
+        }
+    </script>
+</body>
+</html>
